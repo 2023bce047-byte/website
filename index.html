@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Attendance App</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f2f2f2;
+        margin:0;
+        padding:0;
+    }
+
+    .container{
+        width:80%;
+        margin:auto;
+        margin-top:30px;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0px 0px 10px gray;
+    }
+
+    h1{
+        text-align:center;
+        color:#2c3e50;
+    }
+
+    h3{
+        text-align:center;
+        color:gray;
+    }
+
+    .input-box{
+        display:flex;
+        gap:10px;
+        margin-top:20px;
+        margin-bottom:20px;
+    }
+
+    input{
+        flex:1;
+        padding:10px;
+        font-size:16px;
+    }
+
+    .add-btn{
+        background:#3498db;
+        color:white;
+        border:none;
+        padding:10px 20px;
+        cursor:pointer;
+        border-radius:5px;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    table, th, td{
+        border:1px solid #999;
+    }
+
+    th{
+        background:#34495e;
+        color:white;
+        padding:10px;
+    }
+
+    td{
+        text-align:center;
+        padding:10px;
+    }
+
+    .present{
+        background:green;
+        color:white;
+        border:none;
+        padding:8px 12px;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    .absent{
+        background:red;
+        color:white;
+        border:none;
+        padding:8px 12px;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    .delete{
+        background:black;
+        color:white;
+        border:none;
+        padding:8px 12px;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    .status{
+        font-weight:bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Attendance App</h1>
+    <h3>Designed by Shruti Devanand Panchal</h3>
+
+    <div class="input-box">
+        <input type="text" id="studentName" placeholder="Enter Student Name">
+        <button class="add-btn" onclick="addStudent()">Add Student</button>
+    </div>
+
+    <table id="attendanceTable">
+        <tr>
+            <th>Roll No</th>
+            <th>Student Name</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+
+let rollNumber = 1;
+
+function addStudent(){
+
+    let name = document.getElementById("studentName").value;
+
+    if(name == ""){
+        alert("Please enter student name");
+        return;
+    }
+
+    let table = document.getElementById("attendanceTable");
+
+    let row = table.insertRow();
+
+    let cell1 = row.insertCell(0);
+    let cell2 = row.insertCell(1);
+    let cell3 = row.insertCell(2);
+    let cell4 = row.insertCell(3);
+
+    cell1.innerHTML = rollNumber;
+    cell2.innerHTML = name;
+
+    cell3.innerHTML = `
+        <span class="status">Not Marked</span><br><br>
+        <button class="present" onclick="markPresent(this)">Present</button>
+        <button class="absent" onclick="markAbsent(this)">Absent</button>
+    `;
+
+    cell4.innerHTML = `
+        <button class="delete" onclick="deleteStudent(this)">Delete</button>
+    `;
+
+    rollNumber++;
+
+    document.getElementById("studentName").value = "";
+}
+
+function markPresent(button){
+
+    let statusCell = button.parentElement.querySelector(".status");
+
+    statusCell.innerHTML = "Present";
+    statusCell.style.color = "green";
+}
+
+function markAbsent(button){
+
+    let statusCell = button.parentElement.querySelector(".status");
+
+    statusCell.innerHTML = "Absent";
+    statusCell.style.color = "red";
+}
+
+function deleteStudent(button){
+
+    let row = button.parentElement.parentElement;
+
+    row.remove();
+}
+
+</script>
+
+</body>
+</html>
